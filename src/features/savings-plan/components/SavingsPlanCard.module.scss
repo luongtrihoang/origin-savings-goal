@@ -1,23 +1,34 @@
 @use "@/shared/styles" as *;
 
 .card {
-  padding: 32px 24px 40px;
-  border-radius: $radius-md;
-  background: $color-surface;
-  box-shadow: $shadow-card;
+  padding: 24px 24px 40px;
+  border-radius: $radius-card;
+  background: $neutral-white;
+  box-shadow: $shadow-level-4;
 
   @include desktop {
     width: 560px;
     margin-inline: auto;
-    padding: 36px 40px 40px;
+    padding: 32px 40px 40px;
   }
 }
 
 .fields {
   display: grid;
   gap: 16px;
+  margin-top: 16px;
 
   @include desktop {
     grid-template-columns: 272px 192px;
+    margin-top: 24px;
+  }
+}
+
+// On the mobile frame the button is 4px wider than the fields on each side.
+.submit {
+  margin-inline: -4px;
+
+  @include desktop {
+    margin-inline: 0;
   }
 }

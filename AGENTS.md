@@ -19,7 +19,8 @@ One screen: simulate saving towards a goal. React, TypeScript, SCSS Modules, Vit
 - Only `shared/lib/month.ts` imports `date-fns`. Only `MoneyInput` imports `react-number-format`.
 - Money is integer cents. Text becomes cents in `toCents` and nowhere else.
 - Do not store what can be derived. State is the amount and the month.
-- Colours, fonts, radii and the breakpoint come from `shared/styles/_tokens.scss`.
+- Colours, radii and the breakpoint come from `shared/styles/_tokens.scss`, text from
+  `@include text(<style>)`. Both use the names in the Figma file.
 - A new dependency needs a line in `docs/adr/0002-libraries.md` saying what it replaces.
 
 ## Tests

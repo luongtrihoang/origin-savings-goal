@@ -6,15 +6,26 @@
   }
 }
 
-@mixin control-box {
-  display: flex;
-  align-items: center;
-  height: 56px;
-  border: 1px solid $color-border;
-  border-radius: $radius-sm;
+// Figma draws borders inside the box. An outline does too, and takes no space.
+@mixin inner-border {
+  outline: 1px solid $blue-gray-50;
+  outline-offset: -1px;
 }
 
 @mixin focus-ring {
-  outline: 2px solid $color-accent;
+  outline: 2px solid $brand-color-secondary;
   outline-offset: 2px;
+}
+
+@mixin control-box {
+  @include inner-border;
+
+  display: flex;
+  align-items: center;
+  height: 56px;
+  border-radius: $radius-control;
+
+  &:focus-within {
+    outline: 2px solid $brand-color-secondary;
+  }
 }

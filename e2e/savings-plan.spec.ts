@@ -7,7 +7,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 // The mockup's grey for secondary text is below WCAG AA. Only that colour is let through.
-const MOCKUP_GREY = '#6f8797';
+const MOCKUP_GREY = '#708797';
 
 const expectNoViolations = async (page: Page) => {
   const { violations } = await new AxeBuilder({ page }).analyze();

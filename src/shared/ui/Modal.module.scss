@@ -4,12 +4,12 @@
   width: min(480px, 100% - 32px);
   padding: 32px 24px;
   border: 0;
-  border-radius: $radius-md;
-  box-shadow: $shadow-card;
-  color: $color-ink;
+  border-radius: $radius-card;
+  box-shadow: $shadow-level-4;
+  color: $blue-gray-900;
 
   &::backdrop {
-    background: $color-backdrop;
+    background: $backdrop;
   }
 
   @include desktop {
@@ -18,7 +18,8 @@
 }
 
 .title {
+  @include text(heading-small);
+
   margin: 0 0 24px;
   text-align: center;
-  font: 500 24px / 1.2 $font-display;
 }

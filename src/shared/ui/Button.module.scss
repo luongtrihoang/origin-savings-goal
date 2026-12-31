@@ -1,16 +1,17 @@
 @use "@/shared/styles" as *;
 
 .button {
+  @include text(button);
+
   display: block;
   width: 100%;
   max-width: 320px;
   height: 56px;
   margin-inline: auto;
   border: 0;
-  border-radius: $radius-pill;
-  background: $color-brand;
-  color: $color-surface;
-  font: 600 16px / 1.25 $font-body;
+  border-radius: $radius-button;
+  background: $brand-color-primary;
+  color: $neutral-white;
   cursor: pointer;
 
   &:focus-visible {
@@ -23,6 +24,6 @@
   }
 
   &:hover:not(:disabled) {
-    background: color-mix(in srgb, $color-brand 88%, black);
+    background: color-mix(in srgb, $brand-color-primary 88%, black);
   }
 }

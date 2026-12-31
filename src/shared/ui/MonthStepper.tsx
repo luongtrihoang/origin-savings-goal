@@ -7,7 +7,7 @@ import {
   toMonthValue,
   yearName,
 } from '@/shared/lib/month';
-import { Chevron } from './Chevron';
+import { Icon } from './Icon';
 import styles from './MonthStepper.module.scss';
 
 const STEP_BY_KEY: Record<string, number> = {
@@ -67,7 +67,7 @@ export const MonthStepper = ({
         disabled={stepsFromMin <= 0}
         onClick={() => stepByClick(-1)}
       >
-        <Chevron direction="left" />
+        <Icon name="chevron-left" />
       </button>
       <div
         ref={spinbutton}
@@ -90,7 +90,7 @@ export const MonthStepper = ({
         className={styles.arrow}
         onClick={() => stepByClick(1)}
       >
-        <Chevron direction="right" />
+        <Icon name="chevron-right" />
       </button>
       <input type="hidden" name={name} value={toMonthValue(value)} />
     </div>

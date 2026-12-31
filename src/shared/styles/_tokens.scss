@@ -1,22 +1,21 @@
-// Measured on the PDF mockup. To be replaced by the Figma values (docs/spec.md, "Open").
-$color-brand: #1535a7;
-$color-accent: #007cff;
-$color-ink: #1d2a32;
-$color-ink-strong: #4c6575;
-$color-ink-muted: #6f8797;
-$color-icon: #899da9;
-$color-symbol: #cbd5dc;
-$color-border: #e9eef2;
-$color-surface: #fff;
-$color-page: #f4f8fa;
-$color-backdrop: rgb(30 42 50 / 48%);
+// Names and values from the Figma file.
+$brand-color-primary: #1b31a8;
+$brand-color-secondary: #0079ff;
+$blue-gray-900: #1e2a32;
+$blue-gray-600: #4d6475;
+$blue-gray-400: #708797;
+$blue-gray-300: #8a9ca9;
+$blue-gray-100: #cbd5dc;
+$blue-gray-50: #e9eef2;
+$blue-gray-10: #f4f8fa;
+$neutral-white: #fff;
+$caption: #1c1e1f;
 
-$font-body: "Work Sans", sans-serif;
-$font-display: "Rubik", sans-serif;
+$shadow-level-4: 0 16px 32px rgb(30 42 50 / 8%);
+$radius-control: 4px;
+$radius-card: 8px;
+$radius-button: 32px;
 
-$radius-sm: 4px;
-$radius-md: 8px;
-$radius-pill: 32px;
-$shadow-card: 0 16px 32px rgb(30 42 50 / 8%);
-
+// Ours: the mockup has no modal and a single breakpoint is implied by its two frames.
+$backdrop: rgb(30 42 50 / 48%);
 $breakpoint-desktop: 600px;

@@ -5,41 +5,38 @@
   align-items: center;
   height: 56px;
   padding-inline: 16px;
-  background: $color-surface;
+  background: $neutral-white;
 
   @include desktop {
-    height: 82px;
-    padding-inline: 53px;
+    height: 80px;
+    padding-inline: 56px;
   }
 }
 
 .logo {
-  height: 30px;
+  height: 24px;
 
   @include desktop {
-    height: 42px;
+    height: 32px;
   }
 }
 
 .main {
-  padding-block: 32px;
+  padding-block: 32px 64px;
 
   @include desktop {
-    padding-block: 48px;
+    padding-top: 48px;
   }
 }
 
 .title {
+  @include text(subtitle);
+
   margin: 0 0 24px;
-  color: $color-brand;
+  color: $brand-color-primary;
   text-align: center;
-  font: 400 18px / 1.2 $font-body;
 
   strong {
     font-weight: 600;
-  }
-
-  @include desktop {
-    font-size: 20px;
   }
 }

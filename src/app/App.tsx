@@ -9,7 +9,7 @@ export const App = ({ currentMonth }: { currentMonth: Date }) => (
     </header>
     <main className={styles.main}>
       <h1 className={styles.title}>
-        Let’s plan your <strong>saving goal.</strong>
+        Let's plan your <strong>saving goal</strong>.
       </h1>
       <SavingsPlanCard goal={buyAHouse} currentMonth={currentMonth} />
     </main>

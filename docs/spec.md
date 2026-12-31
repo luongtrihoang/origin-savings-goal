@@ -19,18 +19,18 @@ test, and `pnpm check` fails when one is missing.
 
 ## Where the brief is silent or contradicts itself
 
-| Question                                                         | Decision                                                                    |
-| ---------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| The PDF shows `$521`, the Figma preview `$520.83`                | Cents are shown, because the input accepts them. Whole amounts drop `.00`   |
-| The field says October 2021, the sentence October 2020           | A slip in the mockup: both show the same value                              |
-| How are months counted?                                          | Next month is one deposit, the current month is not counted                 |
-| Rounding                                                         | To the nearest cent. 48 deposits of $520.83 add up to $24,999.84            |
-| What does the modal look like?                                   | No mockup, so it reuses the card's colours and type                         |
-| The mockup's grey (`#6F8797` on white) is below WCAG AA contrast | The mockup wins. The axe test lets that one colour through and nothing else |
-| Which number format does the amount take?                        | US only, as in the brief: comma for thousands, point for cents              |
-| When is "today" read?                                            | Once, when the page loads                                                   |
+| Question                                                                      | Decision                                                                            |
+| ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| The PDF shows `$521`, the Figma preview `$520.83`                             | Cents are shown, because the input accepts them. Whole amounts drop `.00`           |
+| The field says October 2021, the sentence October 2020                        | A slip in the mockup: both show the same value                                      |
+| How are months counted?                                                       | Next month is one deposit, the current month is not counted                         |
+| Rounding                                                                      | To the nearest cent. 48 deposits of $520.83 add up to $24,999.84                    |
+| The desktop picture in the brief and the Figma file differ slightly in colour | Figma wins. Token and text style names in `shared/styles` are the ones in that file |
+| What does the modal look like?                                                | No mockup, so it reuses the card's colours and type                                 |
+| The mockup's grey (`#708797` on white) is below WCAG AA contrast              | The mockup wins. The axe test lets that one colour through and nothing else         |
+| Which number format does the amount take?                                     | US only, as in the brief: comma for thousands, point for cents                      |
+| When is "today" read?                                                         | Once, when the page loads                                                           |
 
 ## Open
 
-- Final colours, fonts, spacing, logo and icon from Figma. Today they are measured on, or cropped
-  from, the picture in the PDF.
+- The logo and the house icon are pictures cut from the mockup. The Figma file has them as vectors.

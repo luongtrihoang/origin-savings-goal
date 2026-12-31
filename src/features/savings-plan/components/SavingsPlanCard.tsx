@@ -46,9 +46,11 @@ export const SavingsPlanCard = ({ goal, currentMonth }: SavingsPlanCardProps) =>
           </Field>
         </div>
         <SavingsSummary plan={plan} />
-        <Button type="submit" disabled={plan.monthlyCents === 0}>
-          Confirm
-        </Button>
+        <div className={styles.submit}>
+          <Button type="submit" disabled={plan.monthlyCents === 0}>
+            Confirm
+          </Button>
+        </div>
       </form>
       <ConfirmationModal
         open={isConfirmed}

@@ -1,44 +1,44 @@
 @use "@/shared/styles" as *;
 
 .summary {
+  @include inner-border;
+
   margin-block: 24px 32px;
   overflow: hidden;
-  border: 1px solid $color-border;
-  border-radius: $radius-md;
-  color: $color-ink;
+  border-radius: $radius-card;
 }
 
 .monthly {
+  @include text(subtitle);
+
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 4px 16px;
   margin: 0;
-  padding: 22px 24px;
-  font: 400 18px / 1.2 $font-body;
+  padding: 24px 24px 25px;
+  color: $blue-gray-900;
 
   @include desktop {
-    padding: 19px 32px;
-    font-size: 20px;
+    padding: 24px 32px 16px;
   }
 }
 
 .amount {
-  color: $color-accent;
-  font: 500 24px / 1.2 $font-display;
+  @include text(heading-medium);
 
-  @include desktop {
-    font-size: 32px;
-  }
+  color: $brand-color-secondary;
 }
 
 .sentence {
+  @include text(caption);
+
   margin: 0;
   padding: 24px 32px;
-  background: $color-page;
+  background: $blue-gray-10;
+  color: $caption;
   text-align: center;
-  font: 400 12px / 16px $font-body;
 
   strong {
     font-weight: 600;

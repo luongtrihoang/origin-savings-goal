@@ -4,7 +4,6 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  margin-bottom: 24px;
 }
 
 .title,
@@ -13,20 +12,14 @@
 }
 
 .title {
-  color: $color-ink;
-  font: 500 20px / 1.2 $font-display;
+  @include text(heading-small);
 
-  @include desktop {
-    font-size: 24px;
-  }
+  color: $blue-gray-900;
 }
 
 .subtitle {
-  margin-top: 4px;
-  color: $color-ink-muted;
-  font: 400 14px / 1.5 $font-body;
+  @include text(paragraph);
 
-  @include desktop {
-    font-size: 16px;
-  }
+  margin-top: 4px;
+  color: $blue-gray-400;
 }

@@ -1,0 +1,71 @@
+@use "sass:map";
+@use "./mixins" as *;
+
+$body: "Work Sans", sans-serif;
+$display: "Rubik", sans-serif;
+
+// The text styles of the Figma file: "xs" on the mobile frame, "lg" on the desktop one.
+$styles: (
+  heading-medium: (
+    family: $display,
+    weight: 500,
+    line: 1.2,
+    xs: 24px,
+    lg: 32px,
+  ),
+  heading-small: (
+    family: $display,
+    weight: 500,
+    line: 1.2,
+    xs: 20px,
+    lg: 24px,
+  ),
+  subtitle: (
+    family: $body,
+    weight: 400,
+    line: 1.2,
+    xs: 18px,
+    lg: 20px,
+  ),
+  paragraph: (
+    family: $body,
+    weight: 400,
+    line: 1.5,
+    xs: 14px,
+    lg: 16px,
+  ),
+  description: (
+    family: $body,
+    weight: 400,
+    line: 1.5,
+    xs: 12px,
+    lg: 14px,
+  ),
+  caption: (
+    family: $body,
+    weight: 400,
+    line: 16px,
+    xs: 12px,
+    lg: 12px,
+  ),
+  button: (
+    family: $body,
+    weight: 600,
+    line: 20px,
+    xs: 16px,
+    lg: 16px,
+  ),
+);
+
+@mixin text($name) {
+  $style: map.get($styles, $name);
+
+  font-family: map.get($style, family);
+  font-size: map.get($style, xs);
+  font-weight: map.get($style, weight);
+  line-height: map.get($style, line);
+
+  @include desktop {
+    font-size: map.get($style, lg);
+  }
+}

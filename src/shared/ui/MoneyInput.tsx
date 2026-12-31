@@ -1,5 +1,6 @@
 import type { ComponentProps } from 'react';
 import { NumericFormat } from 'react-number-format';
+import { Icon } from './Icon';
 import styles from './MoneyInput.module.scss';
 
 const MAX_WHOLE_DIGITS = 9;
@@ -20,8 +21,8 @@ type MoneyInputProps = Omit<
 
 export const MoneyInput = ({ value, onChange, ...rest }: MoneyInputProps) => (
   <div className={styles.box}>
-    <span aria-hidden="true" className={styles.symbol}>
-      $
+    <span className={styles.symbol}>
+      <Icon name="dollar-sign" />
     </span>
     <NumericFormat
       {...rest}

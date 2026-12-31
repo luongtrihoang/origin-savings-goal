@@ -2,12 +2,6 @@
 
 .box {
   @include control-box;
-
-  justify-content: space-between;
-
-  &:focus-within {
-    @include focus-ring;
-  }
 }
 
 .arrow {
@@ -18,7 +12,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: $color-icon;
+  color: $blue-gray-300;
   cursor: pointer;
 
   &:disabled {
@@ -28,10 +22,11 @@
 }
 
 .value {
+  @include text(paragraph);
+
   flex: 1;
   outline: 0;
   text-align: center;
-  font: 400 16px / 1.5 $font-body;
 }
 
 .month,
@@ -40,10 +35,10 @@
 }
 
 .month {
-  color: $color-ink;
+  color: $blue-gray-900;
   font-weight: 600;
 }
 
 .year {
-  color: $color-ink-muted;
+  color: $blue-gray-400;
 }
