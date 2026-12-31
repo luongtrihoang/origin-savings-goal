@@ -9,7 +9,7 @@
   color: $color-ink;
 
   &::backdrop {
-    background: rgb(30 42 50 / 48%);
+    background: $color-backdrop;
   }
 
   @include desktop {

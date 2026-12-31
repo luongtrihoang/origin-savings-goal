@@ -1,4 +1,4 @@
-import { type FormEvent, useState } from 'react';
+import { type FormEvent, useId, useState } from 'react';
 import { Button } from '@/shared/ui/Button';
 import { Field } from '@/shared/ui/Field';
 import { MoneyInput } from '@/shared/ui/MoneyInput';
@@ -19,6 +19,7 @@ type SavingsPlanCardProps = {
 export const SavingsPlanCard = ({ goal, currentMonth }: SavingsPlanCardProps) => {
   const { amount, setAmount, reachDate, setReachDate, minReachDate, plan } =
     useSavingsPlan(currentMonth);
+  const id = useId();
   const [isConfirmed, setIsConfirmed] = useState(false);
 
   const handleSubmit = (event: FormEvent) => {
@@ -31,21 +32,21 @@ export const SavingsPlanCard = ({ goal, currentMonth }: SavingsPlanCardProps) =>
       <GoalHeader goal={goal} />
       <form onSubmit={handleSubmit}>
         <div className={styles.fields}>
-          <Field label="Total amount" labelId="amount-label" controlId="amount">
-            <MoneyInput id="amount" name="amount" value={amount} onChange={setAmount} />
+          <Field label="Total amount" labelId={`${id}-amount-label`} controlId={`${id}-amount`}>
+            <MoneyInput id={`${id}-amount`} name="amount" value={amount} onChange={setAmount} />
           </Field>
-          <Field label="Reach goal by" labelId="reach-date-label">
+          <Field label="Reach goal by" labelId={`${id}-reach-date-label`}>
             <MonthStepper
               name="reachDate"
               value={reachDate}
               min={minReachDate}
               onChange={setReachDate}
-              aria-labelledby="reach-date-label"
+              aria-labelledby={`${id}-reach-date-label`}
             />
           </Field>
         </div>
         <SavingsSummary plan={plan} />
-        <Button type="submit" disabled={plan.totalCents === 0}>
+        <Button type="submit" disabled={plan.monthlyCents === 0}>
           Confirm
         </Button>
       </form>

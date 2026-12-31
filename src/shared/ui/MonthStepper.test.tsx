@@ -35,10 +35,10 @@ const setup = async (initial = january) => {
 it('[R5] moves month by month with the arrow buttons, across a year', async () => {
   const { month, previous, next, formValue } = await setup(new Date(2027, 11, 1));
   await next.click();
-  await expect.element(month).toHaveAttribute('aria-valuetext', 'January 2028');
+  await expect.element(month).toHaveTextContent('January2028');
   expect(formValue()).toBe('2028-01');
   await previous.click();
-  await expect.element(month).toHaveAttribute('aria-valuetext', 'December 2027');
+  await expect.element(month).toHaveTextContent('December2027');
 });
 
 it('[R6] moves with the Left and Right keys once focused', async () => {
@@ -46,14 +46,25 @@ it('[R6] moves with the Left and Right keys once focused', async () => {
   await userEvent.keyboard('{Tab}');
   await expect.element(month).toHaveFocus();
   await userEvent.keyboard('{ArrowRight}{ArrowRight}{ArrowLeft}');
-  await expect.element(month).toHaveAttribute('aria-valuetext', 'February 2027');
+  await expect.element(month).toHaveTextContent('February2027');
+});
+
+it('says the month and year to a screen reader', async () => {
+  const { month } = await setup();
+  await expect.element(month).toHaveAttribute('aria-valuetext', 'January 2027');
+});
+
+it('leaves browser shortcuts such as Alt+Left alone', async () => {
+  const { month } = await setup(new Date(2027, 1, 1));
+  await userEvent.keyboard('{Tab}{Control>}{ArrowRight}{/Control}');
+  await expect.element(month).toHaveTextContent('February2027');
 });
 
 it('[R4] stops at the first allowed month', async () => {
   const { month, previous } = await setup();
   await expect.element(previous).toBeDisabled();
   await userEvent.keyboard('{Tab}{ArrowLeft}');
-  await expect.element(month).toHaveAttribute('aria-valuetext', 'January 2027');
+  await expect.element(month).toHaveTextContent('January2027');
 });
 
 it('[R6] keeps the keys working after a click reaches the first month', async () => {
@@ -61,5 +72,5 @@ it('[R6] keeps the keys working after a click reaches the first month', async ()
   await previous.click();
   await expect.element(previous).toBeDisabled();
   await userEvent.keyboard('{ArrowRight}');
-  await expect.element(month).toHaveAttribute('aria-valuetext', 'February 2027');
+  await expect.element(month).toHaveTextContent('February2027');
 });

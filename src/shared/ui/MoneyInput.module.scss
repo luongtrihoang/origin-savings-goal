@@ -3,24 +3,28 @@
 .box {
   @include control-box;
 
-  gap: 12px;
-  padding-inline: 16px;
+  position: relative;
 
   &:focus-within {
     @include focus-ring;
   }
 }
 
+// Lies over the input, so that a click anywhere in the box lands in the input.
 .symbol {
+  position: absolute;
+  left: 16px;
   color: $color-symbol;
   font: 400 24px / 1.2 $font-display;
+  pointer-events: none;
 }
 
 .input {
   width: 100%;
-  min-width: 0;
-  padding: 0;
+  height: 100%;
+  padding: 0 16px 0 44px;
   border: 0;
+  border-radius: inherit;
   outline: 0;
   background: none;
   color: $color-ink-strong;

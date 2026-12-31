@@ -27,16 +27,39 @@ it('[R8] writes the plan out as a sentence', async () => {
     );
 });
 
-it('[R9] summarises the plan in a modal on Confirm', async () => {
-  await page.getByRole('button', { name: 'Confirm' }).click();
-  const dialog = page.getByRole('dialog', { name: 'Your saving goal is set' });
-  for (const text of ['Buy a house', '$25,000', 'December 2030', '48', '$520.83']) {
-    await expect.element(dialog.getByText(text, { exact: true })).toBeVisible();
-  }
+it('[R4] goes back to next month and no further', async () => {
+  await page.getByRole('spinbutton', { name: 'Reach goal by' }).click();
+  await userEvent.keyboard('{ArrowLeft>60/}');
+  await expect
+    .element(page.getByText(/You’re planning/))
+    .toHaveTextContent(
+      'You’re planning 1 monthly deposit to reach your $25,000 goal by January 2027.',
+    );
+  await expect.element(page.getByRole('button', { name: 'Previous month' })).toBeDisabled();
 });
 
-it('[R10] does not confirm an empty amount', async () => {
-  await page.getByRole('textbox', { name: 'Total amount' }).clear();
+it('[R9] summarises the plan in a modal that Done closes', async () => {
+  await page.getByRole('button', { name: 'Confirm' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Your saving goal is set' });
+  await expect.element(dialog).toBeVisible();
+
+  const rows = [...dialog.element().querySelectorAll('dl > div')].map((row) =>
+    [...row.children].map((cell) => cell.textContent),
+  );
+  expect(rows).toEqual([
+    ['Goal', 'Buy a house'],
+    ['Total amount', '$25,000'],
+    ['Reach goal by', 'December 2030'],
+    ['Monthly deposits', '48'],
+    ['Monthly amount', '$520.83'],
+  ]);
+
+  await dialog.getByRole('button', { name: 'Done' }).click();
+  await expect.element(dialog).not.toBeInTheDocument();
+});
+
+it.each(['', '0', '0.01'])('[R10] does not confirm an amount of "%s"', async (amount) => {
+  await page.getByRole('textbox', { name: 'Total amount' }).fill(amount);
   await expect.element(page.getByRole('button', { name: 'Confirm' })).toBeDisabled();
   await userEvent.keyboard('{Enter}');
   await expect.element(page.getByRole('dialog')).not.toBeInTheDocument();

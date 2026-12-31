@@ -46,10 +46,15 @@ export const MonthStepper = ({
   };
 
   const handleKeyDown = (event: KeyboardEvent) => {
+    // Alt+Left and the like belong to the browser.
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
     const by = STEP_BY_KEY[event.key];
-    if (by === undefined) return;
+    if (by === undefined && event.key !== 'Enter') return;
+
+    // Also keeps this same Enter from pressing a button in whatever the submit opens.
     event.preventDefault();
-    step(by);
+    if (by === undefined) spinbutton.current?.closest('form')?.requestSubmit();
+    else step(by);
   };
 
   return (

@@ -49,3 +49,17 @@ it('refuses an amount too long for the layout', async () => {
   await userEvent.keyboard('{End}9');
   await expect.element(input).toHaveValue('999,999,999');
 });
+
+it('[R2] completes the cents on leaving the field', async () => {
+  const { input } = await setup();
+  await input.click();
+  await userEvent.keyboard('3500.4{Tab}');
+  await expect.element(input).toHaveValue('3,500.40');
+});
+
+it('takes the focus from a click on the dollar sign', async () => {
+  const { input } = await setup();
+  const box = input.element().parentElement as HTMLElement;
+  await userEvent.click(box, { position: { x: 20, y: 28 } });
+  await expect.element(input).toHaveFocus();
+});

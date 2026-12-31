@@ -1,5 +1,4 @@
 ---
-
 name: implementer
 description: Writes the code for one step of an approved plan, test first. Use from /feature.
 model: sonnet

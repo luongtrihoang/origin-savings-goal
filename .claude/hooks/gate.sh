@@ -1,12 +1,13 @@
 #!/bin/sh
-# Claude cannot finish on a red `pnpm check`. A tree that already passed is not checked again.
+# Sends Claude back once when `pnpm check` is red; if it is still red after that, tells the owner.
+# A tree that already passed is not checked again. Without git there is no cache, only the check.
 cd "$CLAUDE_PROJECT_DIR" || exit 1
 input=$(cat)
 cache="$PWD/node_modules/.cache/gate"
 mkdir -p "$cache"
 
-tree=$(GIT_INDEX_FILE="$cache/index" sh -c 'git add -A && git write-tree') || exit 1
-[ "$(cat "$cache/green" 2>/dev/null)" = "$tree" ] && exit 0
+tree=$(GIT_INDEX_FILE="$cache/index" sh -c 'git add -A && git write-tree' 2>/dev/null)
+[ -n "$tree" ] && [ "$(cat "$cache/green" 2>/dev/null)" = "$tree" ] && exit 0
 
 if output=$(pnpm check 2>&1); then
   echo "$tree" >"$cache/green"

@@ -14,7 +14,7 @@ test, and `pnpm check` fails when one is missing.
 | R7  | Monthly amount = total amount / total months                               |
 | R8  | A sentence states the deposits, the total and the month                    |
 | R9  | Confirm opens a modal that summarises the plan                             |
-| R10 | A plan of $0 cannot be confirmed                                           |
+| R10 | A plan worth $0 a month cannot be confirmed                                |
 | R11 | The page works on mobile and desktop, without WCAG violations found by axe |
 
 ## Where the brief is silent or contradicts itself
@@ -27,6 +27,8 @@ test, and `pnpm check` fails when one is missing.
 | Rounding                                                         | To the nearest cent. 48 deposits of $520.83 add up to $24,999.84            |
 | What does the modal look like?                                   | No mockup, so it reuses the card's colours and type                         |
 | The mockup's grey (`#6F8797` on white) is below WCAG AA contrast | The mockup wins. The axe test lets that one colour through and nothing else |
+| Which number format does the amount take?                        | US only, as in the brief: comma for thousands, point for cents              |
+| When is "today" read?                                            | Once, when the page loads                                                   |
 
 ## Open
 

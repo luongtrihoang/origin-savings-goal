@@ -1,10 +1,51 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
-  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
-  "formatter": { "indentStyle": "space", "lineWidth": 100 },
-  "javascript": { "formatter": { "quoteStyle": "single" } },
-  "linter": { "rules": { "preset": "recommended" } },
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "includes": ["**", "!.claude/**/*.md"]
+  },
+  "formatter": {
+    "indentStyle": "space",
+    "lineWidth": 100
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single"
+    }
+  },
+  "linter": {
+    "rules": {
+      "preset": "recommended",
+      "suspicious": {
+        "noSkippedTests": "error"
+      }
+    }
+  },
   "overrides": [
+    {
+      "includes": ["src/app/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["@/features/*/**", "**/features/*/**"],
+                    "message": "import a feature through its index.ts."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
     {
       "includes": ["src/shared/**"],
       "linter": {
@@ -15,7 +56,7 @@
               "options": {
                 "patterns": [
                   {
-                    "group": ["@/app/**", "@/features/**", "**/features/**"],
+                    "group": ["**/app/**", "**/features/**"],
                     "message": "shared must not depend on app or features."
                   }
                 ]
@@ -34,7 +75,10 @@
               "level": "error",
               "options": {
                 "patterns": [
-                  { "group": ["@/app/**"], "message": "features must not depend on app." }
+                  {
+                    "group": ["**/app/**"],
+                    "message": "features must not depend on app."
+                  }
                 ]
               }
             }
@@ -50,11 +94,13 @@
             "noRestrictedImports": {
               "level": "error",
               "options": {
-                "paths": { "react": "domain is pure TypeScript." },
+                "paths": {
+                  "react": "domain is pure TypeScript."
+                },
                 "patterns": [
                   {
-                    "group": ["@/app/**", "@/shared/ui/**", "../components/**"],
-                    "message": "domain must not depend on UI."
+                    "group": ["**/app/**", "**/ui/**", "**/components/**", "**/use*"],
+                    "message": "domain must not depend on UI or state."
                   }
                 ]
               }

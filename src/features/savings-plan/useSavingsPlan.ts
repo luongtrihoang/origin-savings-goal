@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { toCents } from '@/shared/lib/money';
 import { shiftMonth } from '@/shared/lib/month';
 import { createSavingsPlan, earliestReachDate } from './domain/savingsPlan';
 
@@ -16,6 +17,6 @@ export const useSavingsPlan = (currentMonth: Date) => {
     reachDate,
     setReachDate,
     minReachDate: earliestReachDate(currentMonth),
-    plan: createSavingsPlan({ amount, reachDate, currentMonth }),
+    plan: createSavingsPlan({ totalCents: toCents(amount), reachDate, currentMonth }),
   };
 };

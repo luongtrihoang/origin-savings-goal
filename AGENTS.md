@@ -6,12 +6,14 @@ One screen: simulate saving towards a goal. React, TypeScript, SCSS Modules, Vit
 
 - `pnpm dev` runs the app.
 - `pnpm check` is the gate: lint, types, spec coverage, unit and component tests, build.
-- `pnpm e2e` runs the Playwright flow on desktop and mobile. `pnpm shots` writes `artifacts/*.png`.
-- First run: `pnpm install && pnpm exec playwright install chromium`.
+- `pnpm e2e` runs the Playwright flow on desktop Chromium and mobile WebKit. The Stop hook does not
+  run it; `/feature` and CI do. `pnpm shots` writes `artifacts/*.png`.
+- First run: `pnpm install && pnpm exec playwright install chromium webkit`.
 
 ## Rules
 
-- Imports go one way: `app` → `features` → `shared`. Biome fails the gate otherwise.
+- Imports go one way: `app` → `features` → `shared`. Biome fails the gate otherwise. From outside, a
+  feature is imported through its `index.ts` only.
 - `features/*/domain` is pure TypeScript: no React, no UI, no clock. The current month is an argument.
 - `shared` knows nothing about savings. Shared components are controlled: `value` in, `onChange` out.
 - Only `shared/lib/month.ts` imports `date-fns`. Only `MoneyInput` imports `react-number-format`.

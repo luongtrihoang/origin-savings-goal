@@ -23,11 +23,9 @@ test('plans and confirms a goal with the keyboard alone', async ({ page }) => {
   await page.getByRole('textbox', { name: 'Total amount' }).fill('3500.45');
   await page.keyboard.press('Tab');
   await page.keyboard.press('ArrowLeft');
-  await expect(page.getByRole('spinbutton')).toHaveAttribute('aria-valuetext', 'November 2030');
+  await expect(page.getByRole('spinbutton')).toHaveText('November2030');
   await expect(page.getByRole('status')).toHaveText('$74.48');
 
-  await page.keyboard.press('Enter');
-  await page.keyboard.press('Tab');
   await page.keyboard.press('Enter');
   const dialog = page.getByRole('dialog', { name: 'Your saving goal is set' });
   await expect(dialog).toContainText('$3,500.45');

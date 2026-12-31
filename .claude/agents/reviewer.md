@@ -1,5 +1,4 @@
 ---
-
 name: reviewer
 description: Reviews a finished change against the spec and the architecture rules. Cannot edit. Use from /feature.
 model: opus
