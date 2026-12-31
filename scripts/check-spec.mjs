@@ -8,7 +8,7 @@ const required = ids(readFileSync('docs/spec.md', 'utf8'), /^\|\s*(R\d+)\s*\|/gm
 const tests = globSync(['src/**/*.test.{ts,tsx}', 'e2e/**/*.spec.ts']).map((file) =>
   readFileSync(file, 'utf8'),
 );
-const tested = ids(tests.join('\n'), /^\s*(?:it|test)(?:\.each\(.*\))?\(\s*['`]\[(R\d+)\]/gm);
+const tested = ids(tests.join('\n'), /^\s*(?:it|test)(?:\.each\(.*\))?\(\s*['"`]\[(R\d+)\]/gm);
 
 const untested = [...required.difference(tested)];
 const unknown = [...tested.difference(required)];

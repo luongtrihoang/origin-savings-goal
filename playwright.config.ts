@@ -4,7 +4,7 @@ const url = 'http://localhost:4173';
 
 export default defineConfig({
   testDir: 'e2e',
-  testMatch: process.env.SHOTS ? 'screens.spec.ts' : 'savings-plan.spec.ts',
+  testIgnore: process.env.SHOTS ? [] : 'screens.spec.ts',
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   use: { baseURL: url, trace: 'retain-on-failure' },

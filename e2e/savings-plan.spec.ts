@@ -32,6 +32,9 @@ test('plans and confirms a goal with the keyboard alone', async ({ page }) => {
 
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();
+  const month = page.getByRole('spinbutton');
+  await expect(month).toBeFocused();
+  await expect(month.locator('..')).toHaveCSS('outline-width', '2px');
 });
 
 test('[R11] has no accessibility violations and no sideways scroll', async ({ page }) => {
@@ -58,4 +61,40 @@ test('keeps the modal open after a double click on Confirm', async ({ page }) =>
   await expect(page.getByRole('dialog')).toBeVisible();
   await page.getByRole('button', { name: 'Done' }).click();
   await expect(page.getByRole('dialog')).toBeHidden();
+});
+
+// Measured on the two Figma frames, 1440 and 360 wide.
+const FRAMES = {
+  desktop: {
+    card: { x: 440, y: 176, width: 560, height: 511 },
+    amount: { x: 480, y: 321, width: 272, height: 56 },
+    result: { x: 480, y: 401, width: 480, height: 78 },
+    confirm: { x: 560, y: 591, width: 320, height: 56 },
+  },
+  mobile: {
+    card: { x: 0, y: 134, width: 360, height: 586 },
+    amount: { x: 24, y: 260, width: 312, height: 56 },
+    result: { x: 24, y: 434, width: 312, height: 78 },
+    confirm: { x: 20, y: 624, width: 320, height: 56 },
+  },
+};
+
+test('[R12] lays the screen out like the mockup, to within 2px', async ({ page }, { project }) => {
+  // The mockup's month is October. A longer name wraps the sentence onto one more line on mobile.
+  await page.clock.setFixedTime(new Date(2017, 9, 15));
+  await page.reload();
+
+  const parts = {
+    card: page.getByRole('region', { name: 'Buy a house' }),
+    amount: page.getByRole('textbox', { name: 'Total amount' }),
+    result: page.getByRole('status'),
+    confirm: page.getByRole('button', { name: 'Confirm' }),
+  };
+  for (const [name, frame] of Object.entries(FRAMES[project.name as keyof typeof FRAMES])) {
+    const box = await parts[name as keyof typeof parts].boundingBox();
+    for (const [side, expected] of Object.entries(frame)) {
+      const off = Math.abs((box?.[side as keyof typeof frame] ?? Number.NaN) - expected);
+      expect.soft(off, `${name} ${side}`).toBeLessThanOrEqual(2);
+    }
+  }
 });

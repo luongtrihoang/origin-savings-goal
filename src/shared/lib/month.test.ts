@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { formatMonth, monthsBetween, shiftMonth, toMonthValue } from './month';
+import { formatMonth, monthsBetween, shiftMonth } from './month';
 
 const lastDayOfJanuary = new Date(2027, 0, 31, 23, 59);
 
 describe('shiftMonth', () => {
   it('does not skip a short month when today is the 31st', () => {
-    expect(toMonthValue(shiftMonth(lastDayOfJanuary, 1))).toBe('2027-02');
+    expect(shiftMonth(lastDayOfJanuary, 1)).toEqual(new Date(2027, 1, 1));
   });
 
   it('crosses the year in both directions', () => {

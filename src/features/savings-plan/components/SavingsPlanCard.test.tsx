@@ -71,6 +71,14 @@ it.each(['', '0', '0.01'])('[R10] does not confirm an amount of "%s"', async (am
   await expect.element(page.getByRole('dialog')).not.toBeInTheDocument();
 });
 
+it('names the inputs as the brief recommends', () => {
+  const form = document.querySelector('form') as HTMLFormElement;
+  expect(Object.fromEntries(new FormData(form))).toEqual({
+    amount: '25,000',
+    reachDate: '2030-12',
+  });
+});
+
 it('focuses each field from its label', async () => {
   await page.getByText('Total amount', { exact: true }).first().click();
   await expect.element(page.getByRole('textbox', { name: 'Total amount' })).toHaveFocus();

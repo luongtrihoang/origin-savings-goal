@@ -28,6 +28,7 @@ Run `check` and `e2e` one after the other: Vite refuses two builds of a project 
 src/app                      page shell; the only place that reads the clock
 src/features/savings-plan    domain (pure calculation), state hook, components
 src/shared                   ui, lib and styles that know nothing about savings
+src/assets                   logo and goal artwork from the Figma file
 ```
 
 - [Requirements and assumptions](docs/spec.md), including where the brief contradicts itself
@@ -37,5 +38,5 @@ src/shared                   ui, lib and styles that know nothing about savings
 
 This project was built with Claude Code, and the setup is in the repo: `AGENTS.md` holds the rules,
 `.claude/` the agents, skills and hooks. Each requirement has an id that a test must carry. A hook runs
-`pnpm check` when the AI wants to finish and sends it back once if the check is red. A second agent, which
+`pnpm check` and `pnpm e2e` when the AI wants to finish, and sends it back once if they are red. A second agent, which
 cannot edit, reviews each feature.

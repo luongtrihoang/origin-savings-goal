@@ -43,11 +43,11 @@ it('[R2] keeps the caret in place when a separator is added before it', async ()
   await expect.element(input).toHaveValue('199,234');
 });
 
-it('refuses an amount too long for the layout', async () => {
-  const { input } = await setup('999999999');
+it('stops at the largest amount that fits the layout', async () => {
+  const { input } = await setup();
   await input.click();
-  await userEvent.keyboard('{End}9');
-  await expect.element(input).toHaveValue('999,999,999');
+  await userEvent.keyboard('9999999999.99');
+  await expect.element(input).toHaveValue('999,999,999.99');
 });
 
 it.each([

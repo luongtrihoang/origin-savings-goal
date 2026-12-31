@@ -15,7 +15,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "e2e": "playwright test",
-    "shots": "SHOTS=1 playwright test",
+    "shots": "SHOTS=1 playwright test screens",
     "check": "pnpm run --aggregate-output \"/^check:/\"",
     "check:lint": "biome check --error-on-warnings .",
     "check:types": "tsc",

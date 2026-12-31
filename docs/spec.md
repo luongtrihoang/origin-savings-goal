@@ -16,6 +16,7 @@ test, and `pnpm check` fails when one is missing.
 | R9  | Confirm opens a modal that summarises the plan                             |
 | R10 | A plan worth $0 a month cannot be confirmed                                |
 | R11 | The page works on mobile and desktop, without WCAG violations found by axe |
+| R12 | The layout follows the mockup on mobile and desktop                        |
 
 ## Where the brief is silent or contradicts itself
 

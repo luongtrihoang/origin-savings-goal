@@ -52,12 +52,15 @@ it('takes Up and Down like any spinbutton', async () => {
 it('says the month and year to a screen reader', async () => {
   const { month } = await setup();
   await expect.element(month).toHaveAttribute('aria-valuetext', 'January 2027');
+  await userEvent.keyboard('{Tab}{ArrowRight}{ArrowRight}');
+  await expect.element(month).toHaveAttribute('aria-valuetext', 'March 2027');
+  await expect.element(month).toHaveAttribute('aria-valuenow', '2');
 });
 
-it('leaves browser shortcuts such as Alt+Left alone', async () => {
-  const { month } = await setup(new Date(2027, 1, 1));
-  await userEvent.keyboard('{Tab}{Control>}{ArrowRight}{/Control}');
-  await expect.element(month).toHaveTextContent('February2027');
+it.each(['Alt', 'Control', 'Meta'])('leaves %s with an arrow to the browser', async (modifier) => {
+  const { month } = await setup();
+  await userEvent.keyboard(`{Tab}{${modifier}>}{ArrowRight}{/${modifier}}`);
+  await expect.element(month).toHaveTextContent('January2027');
 });
 
 it('[R4] stops at the first allowed month', async () => {

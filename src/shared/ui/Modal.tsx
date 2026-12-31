@@ -17,7 +17,7 @@ export const Modal = ({ open, title, onClose, children }: ModalProps) => {
   useEffect(() => {
     if (!open) return dialog.current?.close();
     dialog.current?.showModal();
-    // Left alone, the browser focuses the first button and scrolls a small screen down to it.
+    // The title, not the button at the end: a small screen would open scrolled down to it.
     heading.current?.focus();
   }, [open]);
 
