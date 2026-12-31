@@ -1,4 +1,4 @@
-import houseIcon from '@/assets/buy-a-house.png';
+import houseIcon from '@/assets/buy-a-house.svg';
 
 export type Goal = {
   title: string;

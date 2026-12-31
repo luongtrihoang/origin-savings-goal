@@ -30,7 +30,3 @@ test, and `pnpm check` fails when one is missing.
 | The mockup's grey (`#708797` on white) is below WCAG AA contrast              | The mockup wins. The axe test lets that one colour through and nothing else         |
 | Which number format does the amount take?                                     | US only, as in the brief: comma for thousands, point for cents                      |
 | When is "today" read?                                                         | Once, when the page loads                                                           |
-
-## Open
-
-- The logo and the house icon are pictures cut from the mockup. The Figma file has them as vectors.

@@ -6,7 +6,7 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!.claude/**/*.md"]
+    "includes": ["**", "!.claude/**/*.md", "!src/assets"]
   },
   "formatter": {
     "indentStyle": "space",

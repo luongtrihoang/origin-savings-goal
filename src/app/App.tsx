@@ -1,4 +1,4 @@
-import logo from '@/assets/origin-logo.png';
+import logo from '@/assets/origin-logo.svg';
 import { buyAHouse, SavingsPlanCard } from '@/features/savings-plan';
 import styles from './App.module.scss';
 
