@@ -1,0 +1,28 @@
+@use "@/shared/styles" as *;
+
+.button {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  height: 56px;
+  margin-inline: auto;
+  border: 0;
+  border-radius: 32px;
+  background: $color-brand;
+  color: $color-surface;
+  font: 600 16px / 1.25 $font-body;
+  cursor: pointer;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &:hover:not(:disabled) {
+    background: color-mix(in srgb, $color-brand 88%, black);
+  }
+}

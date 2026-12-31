@@ -1,0 +1,45 @@
+@use "@/shared/styles" as *;
+
+.header {
+  display: flex;
+  align-items: center;
+  height: 56px;
+  padding-inline: 16px;
+  background: $color-surface;
+
+  @include desktop {
+    height: 82px;
+    padding-inline: 53px;
+  }
+}
+
+.logo {
+  height: 30px;
+
+  @include desktop {
+    height: 42px;
+  }
+}
+
+.main {
+  padding-block: 32px;
+
+  @include desktop {
+    padding-block: 48px;
+  }
+}
+
+.title {
+  margin: 0 0 24px;
+  color: $color-brand;
+  text-align: center;
+  font: 400 18px / 1.2 $font-body;
+
+  strong {
+    font-weight: 600;
+  }
+
+  @include desktop {
+    font-size: 20px;
+  }
+}

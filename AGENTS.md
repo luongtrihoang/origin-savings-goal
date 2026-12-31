@@ -1,0 +1,32 @@
+# origin-savings-goal
+
+One screen: simulate saving towards a goal. React, TypeScript, SCSS Modules, Vite.
+
+## Commands
+
+- `pnpm dev` runs the app.
+- `pnpm check` is the gate: lint, types, spec coverage, unit and component tests, build.
+- `pnpm e2e` runs the Playwright flow on desktop and mobile. `pnpm shots` writes `artifacts/*.png`.
+- First run: `pnpm install && pnpm exec playwright install chromium`.
+
+## Rules
+
+- Imports go one way: `app` → `features` → `shared`. Biome fails the gate otherwise.
+- `features/*/domain` is pure TypeScript: no React, no UI, no clock. The current month is an argument.
+- `shared` knows nothing about savings. Shared components are controlled: `value` in, `onChange` out.
+- Only `shared/lib/month.ts` imports `date-fns`. Only `MoneyInput` imports `react-number-format`.
+- Money is integer cents. Text becomes cents in `toCents` and nowhere else.
+- Do not store what can be derived. State is the amount and the month.
+- Colours, fonts, radii and the breakpoint come from `shared/styles/_tokens.scss`.
+- A new dependency needs a line in `docs/adr/0002-libraries.md` saying what it replaces.
+
+## Tests
+
+- A requirement lives in `docs/spec.md` with an id, and a test title carries that id: `[R4] ...`.
+- Test what the user sees, by role and name. No class names, no internal state, no mocked modules.
+- `*.test.ts` runs in Node, `*.test.tsx` in a real Chromium, `e2e/*.spec.ts` against the build.
+
+## Workflow
+
+Use `/feature` for any change in behaviour and `/verify-ui` for any change in looks. The owner
+approves the plan and the screenshots. Never push without being asked.

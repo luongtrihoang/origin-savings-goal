@@ -1,0 +1,28 @@
+@use "@/shared/styles" as *;
+
+.box {
+  @include control-box;
+
+  gap: 12px;
+  padding-inline: 16px;
+
+  &:focus-within {
+    @include focus-ring;
+  }
+}
+
+.symbol {
+  color: $color-symbol;
+  font: 400 24px / 1.2 $font-display;
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: $color-ink-strong;
+  font: 500 24px / 1.2 $font-display;
+}

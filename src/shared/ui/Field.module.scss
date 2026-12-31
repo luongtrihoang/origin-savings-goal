@@ -1,0 +1,8 @@
+@use "@/shared/styles" as *;
+
+.label {
+  display: block;
+  margin-bottom: 4px;
+  color: $color-ink;
+  font: 400 14px / 1.5 $font-body;
+}

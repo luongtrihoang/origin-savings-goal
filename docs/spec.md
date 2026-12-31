@@ -1,0 +1,34 @@
+# Saving goal simulation: requirements
+
+Source: the "Origin Frontend Take-Home Assignment" PDF. Each id appears in the title of at least one
+test, and `pnpm check` fails when one is missing.
+
+| Id  | Requirement                                                                |
+| --- | -------------------------------------------------------------------------- |
+| R1  | "Total amount" (`amount`) accepts numbers only                             |
+| R2  | "Total amount" is shown as money: `3500.45` reads `3,500.45`               |
+| R3  | The monthly amount is recalculated when either input changes               |
+| R4  | "Reach goal by" (`reachDate`) accepts future months only                   |
+| R5  | The arrow buttons move month by month                                      |
+| R6  | With focus on the field, the Left and Right keys move month by month       |
+| R7  | Monthly amount = total amount / total months                               |
+| R8  | A sentence states the deposits, the total and the month                    |
+| R9  | Confirm opens a modal that summarises the plan                             |
+| R10 | A plan of $0 cannot be confirmed                                           |
+| R11 | The page works on mobile and desktop, without WCAG violations found by axe |
+
+## Where the brief is silent or contradicts itself
+
+| Question                                                         | Decision                                                                    |
+| ---------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| The PDF shows `$521`, the Figma preview `$520.83`                | Cents are shown, because the input accepts them. Whole amounts drop `.00`   |
+| The field says October 2021, the sentence October 2020           | A slip in the mockup: both show the same value                              |
+| How are months counted?                                          | Next month is one deposit, the current month is not counted                 |
+| Rounding                                                         | To the nearest cent. 48 deposits of $520.83 add up to $24,999.84            |
+| What does the modal look like?                                   | No mockup, so it reuses the card's colours and type                         |
+| The mockup's grey (`#6F8797` on white) is below WCAG AA contrast | The mockup wins. The axe test lets that one colour through and nothing else |
+
+## Open
+
+- Final colours, fonts, spacing, logo and icon from Figma. Today they are measured on, or cropped
+  from, the picture in the PDF.

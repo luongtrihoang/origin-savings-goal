@@ -1,0 +1,49 @@
+@use "@/shared/styles" as *;
+
+.box {
+  @include control-box;
+
+  justify-content: space-between;
+
+  &:focus-within {
+    @include focus-ring;
+  }
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: $color-icon;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+}
+
+.value {
+  flex: 1;
+  outline: 0;
+  text-align: center;
+  font: 400 16px / 1.5 $font-body;
+}
+
+.month,
+.year {
+  display: block;
+}
+
+.month {
+  color: $color-ink;
+  font-weight: 600;
+}
+
+.year {
+  color: $color-ink-muted;
+}

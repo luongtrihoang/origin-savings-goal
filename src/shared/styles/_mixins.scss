@@ -1,0 +1,20 @@
+@use "./tokens" as *;
+
+@mixin desktop {
+  @media (min-width: $breakpoint-desktop) {
+    @content;
+  }
+}
+
+@mixin control-box {
+  display: flex;
+  align-items: center;
+  height: 56px;
+  border: 1px solid $color-border;
+  border-radius: $radius-sm;
+}
+
+@mixin focus-ring {
+  outline: 2px solid $color-accent;
+  outline-offset: 2px;
+}
