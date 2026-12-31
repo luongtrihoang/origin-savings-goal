@@ -24,7 +24,7 @@ test('plans and confirms a goal with the keyboard alone', async ({ page }) => {
   await page.keyboard.press('Tab');
   await page.keyboard.press('ArrowLeft');
   await expect(page.getByRole('spinbutton')).toHaveText('November2030');
-  await expect(page.getByRole('status')).toHaveText('$74.48');
+  await expect(page.getByRole('status')).toHaveText('Monthly amount $74.48');
 
   await page.keyboard.press('Enter');
   const dialog = page.getByRole('dialog', { name: 'Your saving goal is set' });
@@ -43,4 +43,19 @@ test('[R11] has no accessibility violations and no sideways scroll', async ({ pa
 
   await page.getByRole('button', { name: 'Confirm' }).click();
   await expectNoViolations(page);
+});
+
+test('shows the top of the modal on a landscape phone', async ({ page }) => {
+  await page.setViewportSize({ width: 667, height: 375 });
+  await page.getByRole('button', { name: 'Confirm' }).click();
+  await expect(page.getByRole('heading', { name: 'Your saving goal is set' })).toBeInViewport();
+});
+
+test('keeps the modal open after a double click on Confirm', async ({ page }) => {
+  // At this height Done opens exactly under the pointer.
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.getByRole('button', { name: 'Confirm' }).dblclick();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await page.getByRole('button', { name: 'Done' }).click();
+  await expect(page.getByRole('dialog')).toBeHidden();
 });

@@ -3,11 +3,13 @@ import { NumericFormat } from 'react-number-format';
 import { Icon } from './Icon';
 import styles from './MoneyInput.module.scss';
 
-const MAX_WHOLE_DIGITS = 9;
+const LIMIT = 1_000_000_000;
 
-const padCents = (value: string): string => {
-  const [whole, cents] = value.split('.');
-  return cents === undefined ? value : `${whole || '0'}.${cents.padEnd(2, '0')}`;
+/** "007.5" becomes "7.50"; whole amounts keep no cents. */
+const tidy = (amount: string): string => {
+  const [whole, cents] = amount.split('.');
+  const dollars = String(Number(whole));
+  return cents === undefined ? dollars : `${dollars}.${cents.padEnd(2, '0')}`;
 };
 
 type MoneyInputProps = Omit<
@@ -34,9 +36,9 @@ export const MoneyInput = ({ value, onChange, ...rest }: MoneyInputProps) => (
       thousandSeparator=","
       decimalScale={2}
       allowNegative={false}
-      isAllowed={(next) => (next.value.split('.')[0] ?? '').length <= MAX_WHOLE_DIGITS}
+      isAllowed={({ floatValue = 0 }) => floatValue < LIMIT}
       onValueChange={(next) => onChange(next.value)}
-      onBlur={() => /\d/.test(value) && onChange(padCents(value))}
+      onBlur={() => /\d/.test(value) && onChange(tidy(value))}
     />
   </div>
 );

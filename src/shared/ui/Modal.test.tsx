@@ -25,6 +25,7 @@ it('closes with Escape, returns focus, and opens again', async () => {
 
   await opener.click();
   await expect.element(dialog).toBeVisible();
+  await expect.element(page.getByRole('heading', { name: 'Saved' })).toHaveFocus();
   await userEvent.keyboard('{Escape}');
   await expect.element(dialog).not.toBeInTheDocument();
   await expect.element(opener).toHaveFocus();

@@ -50,11 +50,17 @@ it('refuses an amount too long for the layout', async () => {
   await expect.element(input).toHaveValue('999,999,999');
 });
 
-it('[R2] completes the cents on leaving the field', async () => {
+it.each([
+  ['3500.4', '3,500.40'],
+  ['007.5', '7.50'],
+  ['007', '7'],
+  ['.5', '0.50'],
+  ['.', ''],
+])('[R2] tidies "%s" into "%s" on leaving the field', async (typed, shown) => {
   const { input } = await setup();
   await input.click();
-  await userEvent.keyboard('3500.4{Tab}');
-  await expect.element(input).toHaveValue('3,500.40');
+  await userEvent.keyboard(`${typed}{Tab}`);
+  await expect.element(input).toHaveValue(shown);
 });
 
 it('takes the focus from a click on the dollar sign', async () => {

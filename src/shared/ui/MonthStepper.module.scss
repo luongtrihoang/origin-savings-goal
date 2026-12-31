@@ -8,14 +8,14 @@
   display: grid;
   place-items: center;
   width: 48px;
-  height: 100%;
+  align-self: stretch;
   padding: 0;
   border: 0;
   background: none;
   color: $blue-gray-300;
   cursor: pointer;
 
-  &:disabled {
+  &[aria-disabled="true"] {
     opacity: 0.35;
     cursor: not-allowed;
   }

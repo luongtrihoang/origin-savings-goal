@@ -21,10 +21,12 @@ export const SavingsPlanCard = ({ goal, currentMonth }: SavingsPlanCardProps) =>
     useSavingsPlan(currentMonth);
   const id = useId();
   const [isConfirmed, setIsConfirmed] = useState(false);
+  const canConfirm = plan.monthlyCents > 0;
 
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
-    setIsConfirmed(true);
+    // Enter in the month field gets here even while the button is disabled.
+    if (canConfirm) setIsConfirmed(true);
   };
 
   return (
@@ -32,22 +34,22 @@ export const SavingsPlanCard = ({ goal, currentMonth }: SavingsPlanCardProps) =>
       <GoalHeader goal={goal} />
       <form onSubmit={handleSubmit}>
         <div className={styles.fields}>
-          <Field label="Total amount" labelId={`${id}-amount-label`} controlId={`${id}-amount`}>
+          <Field label="Total amount" controlId={`${id}-amount`}>
             <MoneyInput id={`${id}-amount`} name="amount" value={amount} onChange={setAmount} />
           </Field>
-          <Field label="Reach goal by" labelId={`${id}-reach-date-label`}>
+          <Field label="Reach goal by" controlId={`${id}-reach-date`}>
             <MonthStepper
+              id={`${id}-reach-date`}
               name="reachDate"
               value={reachDate}
               min={minReachDate}
               onChange={setReachDate}
-              aria-labelledby={`${id}-reach-date-label`}
             />
           </Field>
         </div>
         <SavingsSummary plan={plan} />
         <div className={styles.submit}>
-          <Button type="submit" disabled={plan.monthlyCents === 0}>
+          <Button type="submit" disabled={!canConfirm}>
             Confirm
           </Button>
         </div>

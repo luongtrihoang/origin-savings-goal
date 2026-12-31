@@ -9,7 +9,6 @@
 body {
   @include text(paragraph);
 
-  min-width: 320px;
   margin: 0;
   background: $blue-gray-10;
   color: $blue-gray-900;

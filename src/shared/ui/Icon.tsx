@@ -1,4 +1,4 @@
-// The Feather icons used in the mockup (MIT), on their 24px grid.
+// Feather icons, as in the mockup. MIT License, Copyright (c) 2013-2023 Cole Bemis.
 const PATHS = {
   'chevron-left': 'm15 18-6-6 6-6',
   'chevron-right': 'm9 18 6-6-6-6',

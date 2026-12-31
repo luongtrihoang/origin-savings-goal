@@ -4,7 +4,7 @@ Enter a total amount and a month, and see the monthly deposit that gets you ther
 
 ## Run
 
-Needs Node 22.12+ and pnpm (`corepack enable`).
+Needs Node 22.12+ and pnpm 10 (`npm install -g pnpm@10`).
 
 ```sh
 pnpm install
@@ -17,7 +17,10 @@ pnpm dev
 pnpm exec playwright install chromium webkit   # once
 pnpm check                              # lint, types, spec coverage, tests, build
 pnpm e2e                                # full flow, desktop and mobile
+pnpm shots                              # screenshots to compare with docs/mockup
 ```
+
+Run `check` and `e2e` one after the other: Vite refuses two builds of a project at once.
 
 ## Structure
 
@@ -34,5 +37,5 @@ src/shared                   ui, lib and styles that know nothing about savings
 
 This project was built with Claude Code, and the setup is in the repo: `AGENTS.md` holds the rules,
 `.claude/` the agents, skills and hooks. Each requirement has an id that a test must carry. A hook runs
-`pnpm check` when the AI wants to finish and sends it back if the check is red. A second agent, which
+`pnpm check` when the AI wants to finish and sends it back once if the check is red. A second agent, which
 cannot edit, reviews each feature.

@@ -18,28 +18,22 @@ const STEP_BY_KEY: Record<string, number> = {
 };
 
 type MonthStepperProps = {
+  id: string;
   name: string;
   value: Date;
   min: Date;
   onChange: (month: Date) => void;
-  'aria-labelledby': string;
 };
 
-export const MonthStepper = ({
-  name,
-  value,
-  min,
-  onChange,
-  'aria-labelledby': labelledBy,
-}: MonthStepperProps) => {
-  const spinbutton = useRef<HTMLDivElement>(null);
+export const MonthStepper = ({ id, name, value, min, onChange }: MonthStepperProps) => {
+  const spinbutton = useRef<HTMLOutputElement>(null);
   const stepsFromMin = monthsBetween(min, value);
 
   const step = (by: number) => {
     if (stepsFromMin + by >= 0) onChange(shiftMonth(value, by));
   };
 
-  // Focus goes to the value, so the arrow keys work after a click and survive a disabled button.
+  // Focus goes to the value, so the arrow keys work after a click.
   const stepByClick = (by: number) => {
     step(by);
     spinbutton.current?.focus();
@@ -64,16 +58,18 @@ export const MonthStepper = ({
         tabIndex={-1}
         aria-label="Previous month"
         className={styles.arrow}
-        disabled={stepsFromMin <= 0}
+        aria-disabled={stepsFromMin <= 0}
         onClick={() => stepByClick(-1)}
       >
         <Icon name="chevron-left" />
       </button>
-      <div
+      <output
         ref={spinbutton}
+        id={id}
+        // A label can name and focus an output, and ARIA in HTML allows it any role.
+        // biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: see above
         role="spinbutton"
         tabIndex={0}
-        aria-labelledby={labelledBy}
         aria-valuemin={0}
         aria-valuenow={stepsFromMin}
         aria-valuetext={formatMonth(value)}
@@ -82,7 +78,7 @@ export const MonthStepper = ({
       >
         <span className={styles.month}>{monthName(value)}</span>
         <span className={styles.year}>{yearName(value)}</span>
-      </div>
+      </output>
       <button
         type="button"
         tabIndex={-1}

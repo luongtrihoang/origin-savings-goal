@@ -10,14 +10,8 @@ const Host = ({ initial }: { initial: Date }) => {
   const [month, setMonth] = useState(initial);
   return (
     <>
-      <span id="label">Reach goal by</span>
-      <MonthStepper
-        name="reachDate"
-        value={month}
-        min={january}
-        onChange={setMonth}
-        aria-labelledby="label"
-      />
+      <label htmlFor="month">Reach goal by</label>
+      <MonthStepper id="month" name="reachDate" value={month} min={january} onChange={setMonth} />
     </>
   );
 };
@@ -49,6 +43,12 @@ it('[R6] moves with the Left and Right keys once focused', async () => {
   await expect.element(month).toHaveTextContent('February2027');
 });
 
+it('takes Up and Down like any spinbutton', async () => {
+  const { month } = await setup();
+  await userEvent.keyboard('{Tab}{ArrowUp}{ArrowUp}{ArrowDown}');
+  await expect.element(month).toHaveTextContent('February2027');
+});
+
 it('says the month and year to a screen reader', async () => {
   const { month } = await setup();
   await expect.element(month).toHaveAttribute('aria-valuetext', 'January 2027');
@@ -62,7 +62,7 @@ it('leaves browser shortcuts such as Alt+Left alone', async () => {
 
 it('[R4] stops at the first allowed month', async () => {
   const { month, previous } = await setup();
-  await expect.element(previous).toBeDisabled();
+  await expect.element(previous).toHaveAttribute('aria-disabled', 'true');
   await userEvent.keyboard('{Tab}{ArrowLeft}');
   await expect.element(month).toHaveTextContent('January2027');
 });
@@ -70,7 +70,8 @@ it('[R4] stops at the first allowed month', async () => {
 it('[R6] keeps the keys working after a click reaches the first month', async () => {
   const { month, previous } = await setup(new Date(2027, 1, 1));
   await previous.click();
-  await expect.element(previous).toBeDisabled();
+  await expect.element(previous).toHaveAttribute('aria-disabled', 'true');
+  await previous.click({ force: true });
   await userEvent.keyboard('{ArrowRight}');
   await expect.element(month).toHaveTextContent('February2027');
 });

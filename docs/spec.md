@@ -30,3 +30,5 @@ test, and `pnpm check` fails when one is missing.
 | The mockup's grey (`#708797` on white) is below WCAG AA contrast              | The mockup wins. The axe test lets that one colour through and nothing else         |
 | Which number format does the amount take?                                     | US only, as in the brief: comma for thousands, point for cents                      |
 | When is "today" read?                                                         | Once, when the page loads                                                           |
+| Is there a largest amount?                                                    | $999,999,999.99, so that it fits the layout. Digits beyond that are ignored         |
+| Other keys in the month field                                                 | Up and Down work like Right and Left, as in any spinbutton. Enter confirms          |

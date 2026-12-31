@@ -3,10 +3,11 @@
 .modal {
   width: min(480px, 100% - 32px);
   padding: 32px 24px;
-  border: 0;
+  border: 1px solid transparent; // Visible in forced colours only.
   border-radius: $radius-card;
   box-shadow: $shadow-level-4;
   color: $blue-gray-900;
+  animation: ignore-clicks 400ms;
 
   &::backdrop {
     background: $backdrop;
@@ -21,5 +22,18 @@
   @include text(heading-small);
 
   margin: 0 0 24px;
+  outline: 0;
   text-align: center;
+}
+
+// The second half of a double click must not press what has just opened under the pointer.
+@keyframes ignore-clicks {
+  from,
+  to {
+    pointer-events: none;
+  }
+}
+
+:global(html):has(.modal[open]) {
+  overflow: hidden;
 }

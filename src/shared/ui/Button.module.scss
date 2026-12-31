@@ -5,14 +5,17 @@
 
   display: block;
   width: 100%;
-  max-width: 320px;
   height: 56px;
   margin-inline: auto;
-  border: 0;
+  border: 1px solid transparent; // Visible in forced colours only.
   border-radius: $radius-button;
   background: $brand-color-primary;
   color: $neutral-white;
   cursor: pointer;
+
+  @include desktop {
+    max-width: 320px;
+  }
 
   &:focus-visible {
     @include focus-ring;
