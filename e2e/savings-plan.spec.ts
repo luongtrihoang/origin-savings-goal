@@ -83,6 +83,7 @@ test('[R12] lays the screen out like the mockup, to within 2px', async ({ page }
   // The mockup's month is October. A longer name wraps the sentence onto one more line on mobile.
   await page.clock.setFixedTime(new Date(2017, 9, 15));
   await page.reload();
+  await page.evaluate(() => document.fonts.ready);
 
   const parts = {
     card: page.getByRole('region', { name: 'Buy a house' }),

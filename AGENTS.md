@@ -5,14 +5,15 @@ One screen: simulate saving towards a goal. React, TypeScript, SCSS Modules, Vit
 ## Commands
 
 - `pnpm dev` runs the app.
-- `pnpm check` is the gate: lint, types, spec coverage, unit and component tests, build.
+- `pnpm check` runs lint, types, spec coverage, unit and component tests, and the build.
 - `pnpm e2e` runs the Playwright flow on desktop Chromium and mobile WebKit. Run it after
-  `pnpm check`, not beside it. `pnpm shots` writes `artifacts/*.png`.
+  `pnpm check`, not beside it. The two together are the gate, and the Stop hook runs both. `pnpm shots` writes `artifacts/*.png`.
 - First run: `pnpm install && pnpm exec playwright install chromium webkit`.
 
 ## Rules
 
-The linter checks the first one. The others are checked in review.
+The linter checks the direction of imports and that `app` stays out of a feature's internals. The rest
+is checked in review.
 
 - Imports go one way: `app` → `features` → `shared`. Biome fails the gate otherwise. From outside, a
   feature is imported through its `index.ts` only.
