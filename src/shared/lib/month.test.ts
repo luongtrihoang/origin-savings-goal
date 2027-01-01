@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { formatMonth, monthsBetween, monthsOfYear, shiftMonth } from './month';
+import {
+  formatMonth,
+  monthsBetween,
+  monthsOfYear,
+  shiftMonth,
+  twelveYearsAround,
+  yearName,
+} from './month';
 
 const lastDayOfJanuary = new Date(2027, 0, 31, 23, 59);
 
@@ -20,6 +27,20 @@ describe('monthsOfYear', () => {
     expect(months).toHaveLength(12);
     expect(months.at(0)).toBe('January 2028');
     expect(months.at(-1)).toBe('December 2028');
+  });
+});
+
+describe('twelveYearsAround', () => {
+  const may2027 = new Date(2027, 4, 1);
+
+  it.each([
+    ['the first year, even in an earlier month', new Date(2027, 0, 1), '2027', '2038'],
+    ['the last year of the first twelve', new Date(2038, 11, 1), '2027', '2038'],
+    ['the first year of the next twelve', new Date(2039, 0, 1), '2039', '2050'],
+  ])('finds %s', (_, month, first, last) => {
+    const years = twelveYearsAround(month, may2027).map(yearName);
+    expect(years).toHaveLength(12);
+    expect([years.at(0), years.at(-1)]).toEqual([first, last]);
   });
 });
 

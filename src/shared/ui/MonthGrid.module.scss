@@ -30,19 +30,15 @@
   margin-bottom: 4px;
 }
 
-.year {
-  font-weight: 600;
-  text-align: center;
-}
-
-.months {
+.cells {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 4px;
 }
 
 .arrow,
-.month {
+.title,
+.cell {
   height: 44px;
   padding: 0;
   border: 0;
@@ -72,7 +68,27 @@
   color: $blue-gray-400;
 }
 
-.month[aria-pressed="true"] {
+.title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-weight: 600;
+  white-space: nowrap;
+
+  svg {
+    width: 16px;
+    height: 16px;
+    color: $blue-gray-400;
+    stroke-width: 2.5;
+  }
+
+  &[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+  }
+}
+
+.cell[aria-pressed="true"] {
   background: $brand-color-primary;
   color: $neutral-white;
   font-weight: 600;

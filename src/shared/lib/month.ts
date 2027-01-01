@@ -1,4 +1,12 @@
-import { addMonths, differenceInCalendarMonths, format, startOfMonth, startOfYear } from 'date-fns';
+import {
+  addMonths,
+  addYears,
+  differenceInCalendarMonths,
+  differenceInCalendarYears,
+  format,
+  startOfMonth,
+  startOfYear,
+} from 'date-fns';
 
 // The only module that knows date-fns. A month is a Date on its first day, local time.
 
@@ -9,6 +17,14 @@ export const monthsBetween = (from: Date, to: Date): number => differenceInCalen
 /** The twelve months of the year that `month` is in. */
 export const monthsOfYear = (month: Date): Date[] =>
   Array.from({ length: 12 }, (_, index) => addMonths(startOfYear(month), index));
+
+/** The twelve years, counted in twelves from the year of `first`, that `month` falls in. */
+export const twelveYearsAround = (month: Date, first: Date): Date[] => {
+  const yearsToSkip = Math.floor(differenceInCalendarYears(month, first) / 12) * 12;
+  return Array.from({ length: 12 }, (_, index) =>
+    addYears(startOfYear(first), yearsToSkip + index),
+  );
+};
 
 export const monthName = (month: Date): string => format(month, 'MMMM');
 

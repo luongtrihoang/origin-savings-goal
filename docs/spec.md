@@ -34,4 +34,4 @@ test, and `pnpm check` fails when one is missing.
 | When is "today" read?                                                         | Once, when the page loads                                                                                       |
 | Is there a largest amount?                                                    | $999,999,999.99, so that it fits the layout. Digits beyond that are ignored                                     |
 | Other keys in the month field                                                 | Up and Down work like Right and Left, Page Up and Page Down move a year. Enter confirms                         |
-| Why a month grid, when the brief asks for arrows only?                        | Month by month, a goal ten years away is over 70 clicks from the start. At rest the field looks like the mockup |
+| Why a month grid, when the brief asks for arrows only?                        | A goal ten years away is over 70 clicks on the arrow, four in the grid. At rest the field looks like the mockup |

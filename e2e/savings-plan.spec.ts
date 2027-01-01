@@ -56,9 +56,32 @@ test('[R13] jumps to a far month from the grid', async ({ page }) => {
   await expect(grid).toBeInViewport({ ratio: 1 });
   await expectNoViolations(page);
 
-  await grid.getByRole('button', { name: 'Next year' }).click();
+  await grid.getByRole('button', { name: 'choose a year' }).click();
+  await expect(grid).toBeInViewport({ ratio: 1 });
+  await expectNoViolations(page);
+  await grid.getByRole('button', { name: '2031', exact: true }).click();
   await grid.getByRole('button', { name: 'Jun 2031' }).click();
   await expect(page.getByRole('status')).toHaveText('Monthly amount $462.96');
+});
+
+// A phone may report a double tap as two single clicks, so this is not `dblclick()`.
+const doubleTap = async (page: Page, name: string) => {
+  const box = await page.getByRole('button', { name, exact: true }).boundingBox();
+  if (!box) throw new Error(`${name} is not on the page`);
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+};
+
+test('[R13] takes a double tap in the grid for one', async ({ page }) => {
+  const month = page.getByRole('spinbutton');
+  await month.click();
+  await page.getByRole('button', { name: 'choose a year' }).click();
+  await doubleTap(page, '2031');
+  await expect(month).toHaveText('December2030');
+  // The last row of months covers the Confirm button.
+  await doubleTap(page, 'Nov 2031');
+  await expect(month).toHaveText('November2031');
+  await expect(page.getByRole('dialog')).toBeHidden();
 });
 
 test('shows the top of the modal on a landscape phone', async ({ page }) => {

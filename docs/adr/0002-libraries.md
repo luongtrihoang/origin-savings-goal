@@ -10,5 +10,5 @@
 | Vitest Browser Mode   | component tests            | jsdom, which has no `dialog.showModal()` and no real caret                                                                      |
 
 A date picker component was considered for "Reach goal by". They open a calendar of days, while the
-brief steps month by month. `MonthStepper` and its `MonthGrid` are ours, twelve buttons and a year, and
-only the date arithmetic is a library's.
+brief steps month by month. `MonthStepper` and its `MonthGrid` are ours, twelve months or
+twelve years at a time, and only the date arithmetic is a library's.
