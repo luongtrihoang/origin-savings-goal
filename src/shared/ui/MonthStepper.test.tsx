@@ -10,6 +10,7 @@ const Host = ({ initial }: { initial: Date }) => {
   const [month, setMonth] = useState(initial);
   return (
     <>
+      <p>Outside</p>
       <label htmlFor="month">Reach goal by</label>
       <MonthStepper id="month" name="reachDate" value={month} min={january} onChange={setMonth} />
     </>
@@ -22,6 +23,7 @@ const setup = async (initial = january) => {
     month: page.getByRole('spinbutton', { name: 'Reach goal by' }),
     previous: page.getByRole('button', { name: 'Previous month' }),
     next: page.getByRole('button', { name: 'Next month' }),
+    grid: page.getByRole('group', { name: 'Choose a month' }),
     formValue: () => container.querySelector<HTMLInputElement>('[name=reachDate]')?.value,
   };
 };
@@ -77,4 +79,62 @@ it('[R6] keeps the keys working after a click reaches the first month', async ()
   await previous.click({ force: true });
   await userEvent.keyboard('{ArrowRight}');
   await expect.element(month).toHaveTextContent('February2027');
+});
+
+it('moves a year with Page Up and Page Down, and stops at the first allowed month', async () => {
+  const { month } = await setup(new Date(2027, 4, 1));
+  await userEvent.keyboard('{Tab}{PageUp}');
+  await expect.element(month).toHaveTextContent('May2028');
+  await userEvent.keyboard('{PageDown}{PageDown}');
+  await expect.element(month).toHaveTextContent('January2027');
+});
+
+it('[R13] picks a month of another year from the grid', async () => {
+  const { month, grid, formValue } = await setup(new Date(2031, 0, 1));
+  await month.click();
+  await expect.element(grid.getByRole('button', { pressed: true })).toHaveTextContent('Jan');
+  await grid.getByRole('button', { name: 'Previous year' }).click();
+  await grid.getByRole('button', { name: 'Aug 2030' }).click();
+  await expect.element(month).toHaveTextContent('August2030');
+  expect(formValue()).toBe('2030-08');
+  await expect.element(grid).not.toBeInTheDocument();
+  await expect.element(month).toHaveFocus();
+});
+
+it('[R13] offers no month before the first allowed one', async () => {
+  const may = new Date(2027, 4, 1);
+  const { container } = await render(
+    <MonthStepper id="month" name="reachDate" value={may} min={may} onChange={() => {}} />,
+  );
+  await page.getByRole('spinbutton').click();
+  const past = page.getByRole('button', { name: 'Apr 2027' });
+  await expect.element(past).toHaveAttribute('aria-disabled', 'true');
+  await past.click({ force: true });
+  await page.getByRole('button', { name: 'Previous year' }).click({ force: true });
+  await expect.element(page.getByRole('button', { name: 'May 2027' })).toBeVisible();
+  expect(container.querySelector<HTMLInputElement>('[name=reachDate]')?.value).toBe('2027-05');
+});
+
+it('[R13] keeps the arrows and keys working while the grid is open', async () => {
+  const { month, next, grid } = await setup(new Date(2027, 10, 1));
+  await month.click();
+  await next.click();
+  await userEvent.keyboard('{ArrowRight}');
+  await expect.element(month).toHaveTextContent('January2028');
+  await expect.element(grid.getByRole('button', { name: 'Jan 2028', pressed: true })).toBeVisible();
+});
+
+it.each([
+  ['the month again', () => page.getByRole('spinbutton').click()],
+  ['outside', () => page.getByText('Outside').click()],
+  ['Escape', () => userEvent.keyboard('{Escape}')],
+  ['Enter', () => userEvent.keyboard('{Enter}')],
+  ['Tab', () => userEvent.keyboard('{Tab}')],
+])('[R13] closes the grid with %s', async (_, close) => {
+  const { month, grid } = await setup();
+  await month.click();
+  await expect.element(grid).toBeVisible();
+  await close();
+  await expect.element(grid).not.toBeInTheDocument();
+  await expect.element(month).toHaveTextContent('January2027');
 });

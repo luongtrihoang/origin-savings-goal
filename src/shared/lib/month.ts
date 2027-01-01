@@ -1,4 +1,4 @@
-import { addMonths, differenceInCalendarMonths, format, startOfMonth } from 'date-fns';
+import { addMonths, differenceInCalendarMonths, format, startOfMonth, startOfYear } from 'date-fns';
 
 // The only module that knows date-fns. A month is a Date on its first day, local time.
 
@@ -6,7 +6,13 @@ export const shiftMonth = (month: Date, by: number): Date => addMonths(startOfMo
 
 export const monthsBetween = (from: Date, to: Date): number => differenceInCalendarMonths(to, from);
 
+/** The twelve months of the year that `month` is in. */
+export const monthsOfYear = (month: Date): Date[] =>
+  Array.from({ length: 12 }, (_, index) => addMonths(startOfYear(month), index));
+
 export const monthName = (month: Date): string => format(month, 'MMMM');
+
+export const shortMonthName = (month: Date): string => format(month, 'MMM');
 
 export const yearName = (month: Date): string => format(month, 'yyyy');
 

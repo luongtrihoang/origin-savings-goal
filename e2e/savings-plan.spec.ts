@@ -48,6 +48,17 @@ test('[R11] has no accessibility violations and no sideways scroll', async ({ pa
   await expectNoViolations(page);
 });
 
+test('[R13] jumps to a far month from the grid', async ({ page }) => {
+  await page.getByRole('spinbutton').click();
+  const grid = page.getByRole('group', { name: 'Choose a month' });
+  await expect(grid).toBeInViewport({ ratio: 1 });
+  await expectNoViolations(page);
+
+  await grid.getByRole('button', { name: 'Next year' }).click();
+  await grid.getByRole('button', { name: 'Jun 2031' }).click();
+  await expect(page.getByRole('status')).toHaveText('Monthly amount $462.96');
+});
+
 test('shows the top of the modal on a landscape phone', async ({ page }) => {
   await page.setViewportSize({ width: 667, height: 375 });
   await page.getByRole('button', { name: 'Confirm' }).click();

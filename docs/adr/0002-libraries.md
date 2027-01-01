@@ -9,5 +9,6 @@
 | Biome                 | lint, format               | ESLint and Prettier: `typescript-eslint` does not accept TypeScript 7 yet                                                       |
 | Vitest Browser Mode   | component tests            | jsdom, which has no `dialog.showModal()` and no real caret                                                                      |
 
-A date picker component was considered for "Reach goal by". They open a calendar, while the mockup
-steps month by month, so `MonthStepper` is ours and only the date arithmetic is a library's.
+A date picker component was considered for "Reach goal by". They open a calendar of days, while the
+brief steps month by month. `MonthStepper` and its `MonthGrid` are ours, twelve buttons and a year, and
+only the date arithmetic is a library's.

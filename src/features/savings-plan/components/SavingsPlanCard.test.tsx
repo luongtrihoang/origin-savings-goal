@@ -79,6 +79,15 @@ it('names the inputs as the brief recommends', () => {
   });
 });
 
+it('[R13] uses Enter to close the month grid before it confirms anything', async () => {
+  await page.getByRole('spinbutton', { name: 'Reach goal by' }).click();
+  await userEvent.keyboard('{Enter}');
+  await expect.element(page.getByRole('group', { name: 'Choose a month' })).not.toBeInTheDocument();
+  await expect.element(page.getByRole('dialog')).not.toBeInTheDocument();
+  await userEvent.keyboard('{Enter}');
+  await expect.element(page.getByRole('dialog')).toBeVisible();
+});
+
 it('focuses each field from its label', async () => {
   await page.getByText('Total amount', { exact: true }).first().click();
   await expect.element(page.getByRole('textbox', { name: 'Total amount' })).toHaveFocus();

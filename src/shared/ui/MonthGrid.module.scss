@@ -1,0 +1,79 @@
+@use "@/shared/styles" as *;
+
+.panel {
+  @include inner-border;
+  @include text(paragraph);
+
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 8px;
+  border: 0;
+  border-radius: $radius-card;
+  background: $neutral-white;
+  box-shadow: $shadow-level-4;
+  scroll-margin: 8px;
+
+  @include desktop {
+    width: 280px;
+  }
+}
+
+.header {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.year {
+  font-weight: 600;
+  text-align: center;
+}
+
+.months {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+
+.arrow,
+.month {
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: $radius-control;
+  background: none;
+  color: $blue-gray-900;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation; // Quick taps must not zoom the page.
+
+  @media (hover: hover) {
+    &:hover {
+      background: $blue-gray-10;
+    }
+  }
+
+  &[aria-disabled="true"] {
+    background: none;
+    color: $blue-gray-100;
+    cursor: not-allowed;
+  }
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  color: $blue-gray-400;
+}
+
+.month[aria-pressed="true"] {
+  background: $brand-color-primary;
+  color: $neutral-white;
+  font-weight: 600;
+}
