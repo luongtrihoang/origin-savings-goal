@@ -49,6 +49,8 @@ test('[R11] has no accessibility violations and no sideways scroll', async ({ pa
 });
 
 test('[R13] jumps to a far month from the grid', async ({ page }) => {
+  // Too short a window for the grid, unless the page scrolls to it.
+  await page.setViewportSize({ width: page.viewportSize()?.width ?? 360, height: 420 });
   await page.getByRole('spinbutton').click();
   const grid = page.getByRole('group', { name: 'Choose a month' });
   await expect(grid).toBeInViewport({ ratio: 1 });

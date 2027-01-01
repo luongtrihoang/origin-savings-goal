@@ -127,6 +127,11 @@ it('[R13] keeps the arrows and keys working while the grid is open', async () =>
 it.each([
   ['the month again', () => page.getByRole('spinbutton').click()],
   ['outside', () => page.getByText('Outside').click()],
+  // What an iPhone sends for a tap on a blank part of the page: a press, and no change of focus.
+  [
+    'a press that moves no focus',
+    async () => document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })),
+  ],
   ['Escape', () => userEvent.keyboard('{Escape}')],
   ['Enter', () => userEvent.keyboard('{Enter}')],
   ['Tab', () => userEvent.keyboard('{Tab}')],
