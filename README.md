@@ -2,6 +2,8 @@
 
 Enter a total amount and a month, and see the monthly deposit that gets you there.
 
+**Live demo:** https://luongtrihoang.github.io/origin-savings-goal/
+
 ## Run
 
 Needs Node 22.12+ and pnpm 10 (`npm install -g pnpm@10`).
